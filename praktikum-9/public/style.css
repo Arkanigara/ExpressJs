@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #ecfeff 100%);
+  display: flex;
+  padding: 28px 16px;
+  color: #1e293b;
+}
+
+/* Card Utama */
+body {
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 16px 36px rgba(79, 70, 229, 0.12);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* Judul Utama */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1::before {
+  content: "👤";
+  font-size: 19px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  padding: 6px 9px;
+  border-radius: 10px;
+}
+
+/* Sub-judul */
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 22px;
+  margin-bottom: 14px;
+  padding-top: 20px;
+  border-top: 1.5px solid #f1f5f9;
+}
+
+/* Teks & Info User */
+p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+p strong,
+p b {
+  color: #4f46e5;
+  font-weight: 700;
+}
+
+/* Opsional: Alert Sukses / Error */
+.alert-success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* Label Form */
+label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+  margin-top: 14px;
+}
+
+/* Input Text & Password */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================================================
+   1. FIX INPUT + TOMBOL "LIHAT" BIAR SEJAJAR DI SAMPING
+   ========================================================= */
+input[type="text"]:has(+ button),
+input[type="password"]:has(+ button),
+input:has(+ button) {
+  width: calc(100% - 92px) !important;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+input + button {
+  width: 78px;
+  height: 44px;
+  margin-left: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  transition: all 0.2s ease;
+}
+
+input + button:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* =========================================================
+   2. STYLE DASAR SEMUA TOMBOL (BIAR TIDAK ADA YANG POLOS)
+   ========================================================= */
+button,
+input[type="submit"],
+input[type="button"] {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* =========================================================
+   3. TOMBOL KELUAR / LOGOUT (MERAH LEMBUT)
+   ========================================================= */
+form:not(:has(input[type="text"], input[type="password"])) button,
+form:not(:has(input[type="text"], input[type="password"])) input[type="submit"],
+form[action*="logout"] button,
+form[action*="keluar"] button,
+p + form button,
+p + form input[type="submit"],
+p + button,
+.btn-logout {
+  width: auto;
+  margin-top: 4px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+form:not(:has(input[type="text"], input[type="password"])) button:hover,
+form:not(:has(input[type="text"], input[type="password"])) input[type="submit"]:hover,
+form[action*="logout"] button:hover,
+form[action*="keluar"] button:hover,
+p + form button:hover,
+p + form input[type="submit"]:hover,
+p + button:hover,
+.btn-logout:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   4. TOMBOL UTAMA FORM (PERBARUI PASSWORD / DAFTAR / MASUK)
+   ========================================================= */
+form:has(input) button[type="submit"],
+form:has(input) input[type="submit"],
+form:has(input) > button:last-of-type {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 18px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+}
+
+form:has(input) button[type="submit"]:hover,
+form:has(input) input[type="submit"]:hover,
+form:has(input) > button:last-of-type:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.38);
+}
+
+/* Link navigasi */
+a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
